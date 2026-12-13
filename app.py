@@ -72,7 +72,8 @@ with t_sgpa:
     st.divider()
     pc, ps, cs = st.number_input("Prev CGPA", 0.0, 10.0, 7.8, 0.01), st.number_input("Completed Sems", 1, 7, 3), st.number_input("Current SGPA", 0.0, 10.0, 8.2, 0.01)
     if st.button("Calculate CGPA", use_container_width=True): st.info(f"📈 Overall CGPA: **{((pc*ps)+cs)/(ps+1):.2f}**")
-        with t_att:
+# --- PART 2 ---
+with t_att:
     tot = st.number_input("Total Classes Held:", 1, 1000, 100)
     att = st.number_input("Classes Attended:", 0, int(tot), 78)
     tgt = st.slider("Target %:", 65, 85, 75)
@@ -171,3 +172,4 @@ st.divider()
 if st.button("📚 Back to Study Mode" if st.session_state.chill else "😫 Stressed? Switch to Chill Mode 🎮", use_container_width=True):
     st.session_state.chill = not st.session_state.chill
     st.rerun()
+                    
