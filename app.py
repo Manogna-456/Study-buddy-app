@@ -171,3 +171,4 @@ with t_game:
                     st.session_state.em_s += 10
                     st.session_state.em_c = random.choice(puz)
                     st.rerun()
+    
