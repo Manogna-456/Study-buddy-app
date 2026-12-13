@@ -31,7 +31,10 @@ st.caption("Doubt Solver • AI Timetable • SGPA • Multilingual Chat • Tim
 
 c1, c2 = st.columns([2, 1])
 with c1:
-    st.warning("🎮 **CHILL MODE ON!**") if st.session_state.chill else st.info("📚 **STUDY MODE ON!**")
+    if st.session_state.chill:
+        st.warning("🎮 **CHILL MODE ON!**")
+    else:
+        st.info("📚 **STUDY MODE ON!**")
 with c2:
     if st.button("😫 Stressed? Switch", use_container_width=True):
         st.session_state.chill = not st.session_state.chill
@@ -171,4 +174,4 @@ with t_game:
                     st.session_state.em_s += 10
                     st.session_state.em_c = random.choice(puz)
                     st.rerun()
-    
+            
